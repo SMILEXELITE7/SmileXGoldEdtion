@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmileX — Netflix Gold Edition</title>
+    <meta name="description" content="SmileX | Netflix Gold Edition — Powerful toolkit with subscriptions (Basic & Prime), avatars, visuals, and Discord integration." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>😎</text></svg>">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <div class="brand">
+          <span class="logo">😎</span>
+          <span class="brand-text">SmileX</span>
+        </div>
+        <nav class="main-nav" aria-label="Main">
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#plans" data-i18n="nav.plans">Plans</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="actions">
+          <button class="lang-switch" id="lang-toggle" aria-label="Switch language">AR</button>
+          <button class="btn btn-primary" data-purchase data-plan="prime" data-i18n="cta.buyNow">Buy Now</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Promo Banner (hidden by default, shown occasionally) -->
+    <div class="promo-banner" id="promo-banner" aria-hidden="true">
+      <div class="container promo-inner">
+        <div class="promo-text">
+          <span class="promo-badge">Limited</span>
+          <span id="promo-message">Special offer</span>
+          <span class="promo-code" id="promo-code">SMILE10</span>
+          <button class="chip" id="promo-copy">Copy code</button>
+        </div>
+        <button class="promo-close" title="Close" id="promo-close">×</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1><span class="brand-accent">Netflix</span> Gold Edition</h1>
+            <p class="subtitle" data-i18n="hero.subtitle">
+              Premium toolkit by SmileX. Clean UI, powerful features, and Discord integration.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" data-purchase data-plan="prime" data-i18n="cta.getPrime">Get Prime</button>
+              <a href="#plans" class="btn btn-ghost" data-i18n="cta.viewPlans">View Plans</a>
+            </div>
+            <div class="stats-bar">
+              <div class="stat">
+                <span class="stat-num" id="stat-purchases">0</span>
+                <span class="stat-label" data-i18n="stats.lastHour">purchases last hour</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" id="stat-viewers">0</span>
+                <span class="stat-label" data-i18n="stats.onlineNow">browsing now</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+            <div class="floating-card">
+              <div class="fc-title">SmileX</div>
+              <div class="fc-sub">Netflix Gold Edition</div>
+              <div class="fc-badges">
+                <span class="badge">Basic</span>
+                <span class="badge badge-red">Prime</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2 data-i18n="sections.features">App Features</h2>
+          <p class="section-sub" data-i18n="features.intro">Explore SmileX core capabilities.</p>
+          <div class="accordion" id="features-accordion">
+            <!-- Items are injected via JS from i18n dictionary -->
+          </div>
+        </div>
+      </section>
+
+      <section id="plans" class="section">
+        <div class="container">
+          <h2 data-i18n="sections.plans">Plans</h2>
+          <p class="section-sub" data-i18n="plans.intro">Choose what fits you best.</p>
+          <div class="currency-switch" role="group" aria-label="Currency">
+            <button class="chip active" data-currency="USD">USD $</button>
+            <button class="chip" data-currency="EGP">EGP E£</button>
+          </div>
+          <div class="plans">
+            <article class="plan-card">
+              <div class="plan-head">
+                <h3>Basic</h3>
+                <p data-i18n="plans.basic.tag">For everyone</p>
+              </div>
+              <div class="price-row">
+                <div class="price">
+                  <span class="price-amount" id="price-basic-month"></span>
+                  <span class="price-unit" data-i18n="pricing.perMonth">/ month</span>
+                </div>
+                <div class="price secondary">
+                  <span class="price-amount" id="price-basic-life"></span>
+                  <span class="price-unit" data-i18n="pricing.lifetime">Lifetime</span>
+                </div>
+              </div>
+              <ul class="plan-list" id="plan-basic-list"><!-- populated by JS --></ul>
+              <button class="btn btn-primary" data-purchase data-plan="basic" data-i18n="cta.chooseBasic">Choose Basic</button>
+            </article>
+
+            <article class="plan-card plan-featured">
+              <div class="plan-head">
+                <h3>Prime</h3>
+                <p data-i18n="plans.prime.tag">Everything unlocked</p>
+              </div>
+              <div class="price-row">
+                <div class="price">
+                  <span class="price-amount" id="price-prime-month"></span>
+                  <span class="price-unit" data-i18n="pricing.perMonth">/ month</span>
+                </div>
+                <div class="price secondary">
+                  <span class="price-amount" id="price-prime-life"></span>
+                  <span class="price-unit" data-i18n="pricing.lifetime">Lifetime</span>
+                </div>
+              </div>
+              <ul class="plan-list" id="plan-prime-list"><!-- populated by JS --></ul>
+              <button class="btn btn-primary" data-purchase data-plan="prime" data-i18n="cta.choosePrime">Choose Prime</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparison" class="section">
+        <div class="container">
+          <h2 data-i18n="sections.comparison">Comparison</h2>
+          <div class="compare-controls">
+            <label for="compare-filter" data-i18n="comparison.filter">Filter</label>
+            <select id="compare-filter">
+              <option value="all" data-i18n="comparison.filters.all">All</option>
+              <option value="gameplay" data-i18n="comparison.filters.gameplay">Gameplay</option>
+              <option value="visuals" data-i18n="comparison.filters.visuals">Visuals</option>
+              <option value="network" data-i18n="comparison.filters.network">Network</option>
+              <option value="tools" data-i18n="comparison.filters.tools">Tools</option>
+            </select>
+          </div>
+          <div class="table-wrapper">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th data-i18n="comparison.feature">Feature</th>
+                  <th>Basic</th>
+                  <th>Prime</th>
+                </tr>
+              </thead>
+              <tbody id="compare-body"><!-- populated by JS --></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <h2 data-i18n="sections.faq">FAQ</h2>
+          <div class="accordion" id="faq-accordion"></div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section">
+        <div class="container">
+          <h2>What users say</h2>
+          <p class="t-note">Want your review featured? Buyers only. We select one review weekly.</p>
+          <div class="t-grid" id="testimonials-grid"><!-- cards via JS --></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container contact">
+          <h2 data-i18n="sections.contact">Contact</h2>
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-icon">💬</div>
+              <div class="contact-body">
+                <h3>Discord</h3>
+                <p data-i18n="contact.discordDesc">Reach us on Discord for support and purchases.</p>
+                <a id="discord-link" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="contact.openDiscord">Open Discord</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> SmileX — <span data-i18n="footer.rights">All rights reserved.</span></div>
+        <div class="footer-links">
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#plans" data-i18n="nav.plans">Plans</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchase-modal" aria-hidden="true" role="dialog" aria-labelledby="purchase-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="document">
+        <button class="modal-close" title="Close" data-close-modal>×</button>
+        <div class="modal-header">
+          <h3 id="purchase-title" data-i18n="purchase.title">How would you like to contact us?</h3>
+          <p class="modal-sub" id="purchase-plan-picked">Prime</p>
+        </div>
+        <div class="modal-body">
+          <div class="contact-choice">
+            <div class="choice">
+              <div class="choice-icon">💬</div>
+              <div class="choice-body">
+                <h4>Discord</h4>
+                <p data-i18n="purchase.discordDesc">Open Discord and message us to complete your purchase.</p>
+                <a id="purchase-discord" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="purchase.openDiscord">Contact on Discord</a>
+              </div>
+            </div>
+          </div>
+          <div class="modal-tools">
+            <button id="purchase-copy-msg" class="btn btn-ghost">Copy ready message</button>
+            <div class="qr">
+              <img id="purchase-qr" alt="Discord QR" width="160" height="160" />
+              <div class="qr-caption">Scan to open Discord profile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html> 
